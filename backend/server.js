@@ -16,6 +16,8 @@ const uploadRoutes = require("./routes/uploadRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
+const certificationRoutes = require("./routes/certificationRoutes");
+const CertificationApplication = require("./models/CertificationApplication");
 
 const app = express();
 
@@ -197,6 +199,11 @@ app.use(
   resumeRoutes
 );
 
+app.use(
+  "/api/certifications",
+  certificationRoutes
+);
+
 /*
 |--------------------------------------------------------------------------
 | 404 handler
@@ -248,6 +255,7 @@ app.use(
 async function startServer() {
   try {
     await connectDB();
+    await CertificationApplication.createIndexes();
 
     app.listen(PORT, () => {
       console.log(

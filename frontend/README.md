@@ -69,6 +69,25 @@ contents of a Firebase Admin service account key. Alternatively, set
 `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY`
 as separate environment variables; preserve the private key's newline escapes.
 
+## Harvard AI certification applications
+
+The homepage banner reads confirmed-seat availability from
+`GET /api/certifications/availability`. Signed-in users can submit one
+application per month or join that month's waitlist. Applications stay pending
+until an administrator confirms them. The backend enforces the 10-seat monthly
+limit with a unique seat index; concurrent confirmations cannot exceed it.
+
+Grant trusted staff the Firebase custom claim `admin: true` with the Firebase
+Admin SDK's `setCustomUserClaims` before they use
+`GET /api/certifications/applications` and
+`POST /api/certifications/applications/:firebaseUid/confirm` with a Firebase ID
+token. The list endpoint defaults to pending applications for the current UTC
+month and supports `status`, `month`, `limit` (up to 100), and `offset`
+query parameters. Set the claim only from a trusted server environment. The
+optional confirmation body `{ "month": "YYYY-MM" }` selects a month; omitting
+it targets the current UTC month. If the month's seats are full, a pending
+application is moved to the waitlist.
+
 ## Running
 
 Run commands from the `frontend/` directory:

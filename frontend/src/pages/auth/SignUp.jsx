@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 
 import Input from "../../components/common/Input";
@@ -23,6 +23,7 @@ import {
 
 export default function SignUp() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const pageRef = useRef(null);
   const cardRef = useRef(null);
@@ -415,6 +416,7 @@ export default function SignUp() {
         state: {
           signupNotice:
             "Your account was created successfully. Please sign in.",
+          from: location.state?.from,
         },
       });
     } catch (signupError) {
@@ -448,6 +450,7 @@ export default function SignUp() {
           state: {
             signupNotice:
               "Your account was created, but profile setup could not be confirmed. Check that the default Firestore database exists in Firebase Console before continuing.",
+            from: location.state?.from,
           },
         });
       } else {
@@ -645,7 +648,7 @@ export default function SignUp() {
 
         <p className="signin-signup">
           Already have an account?{" "}
-          <Link to="/auth/sign-in">
+          <Link to="/auth/sign-in" state={location.state}>
             Sign in
           </Link>
         </p>

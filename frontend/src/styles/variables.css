@@ -1,7 +1,7 @@
 :root {
-  --color-primary: #0d2b45;
-  --color-primary-dark: #081d30;
-  --color-primary-light: #164d76;
+  --color-primary: #3497E3;
+  --color-primary-dark: #3497E3;
+  --color-primary-light: #3497E3;
 
   --color-accent: #d52b1e;
   --color-accent-dark: #b71c1c;
@@ -12,7 +12,7 @@
   --color-canada-red: #d52b1e;
   --color-black: #111827;
 
-  --color-text: #1d2939;
+  --color-text: #3497E3;
   --color-text-light: #667085;
   --color-text-muted: #98a2b3;
 
@@ -21,7 +21,7 @@
 
   --color-background: #ffffff;
   --color-background-soft: #f7f9fc;
-  --color-background-dark: #0b2238;
+  --color-background-dark: #3497E3;
 
   --color-success: #12b76a;
   --color-danger: #f04438;

@@ -146,11 +146,11 @@ p {
 ========================================================= */
 
 .dashboard-layout {
-  --dashboard-navy: #0f3b5c;
-  --dashboard-navy-dark: #082b45;
+  --dashboard-navy: #3497E3;
+  --dashboard-navy-dark: #3497E3;
   --dashboard-blue: #087fbe;
   --dashboard-blue-light: #eaf6fd;
-  --dashboard-text: #102b45;
+  --dashboard-text: #3497E3;
   --dashboard-muted: #71869d;
   --dashboard-border: #dfe8ef;
   --dashboard-bg: #f5f8fb;
@@ -180,8 +180,8 @@ p {
     ),
     linear-gradient(
       180deg,
-      #0f3b5c 0%,
-      #092f4c 100%
+      #3497E3 0%,
+      #3497E3 100%
     );
   border-right: 1px solid rgba(255, 255, 255, 0.07);
   transition: width 0.3s ease;
@@ -468,7 +468,7 @@ p {
     linear-gradient(
       135deg,
       #087fbe,
-      #075080
+      #3497E3
     );
   border: 2px solid white;
   border-radius: 50%;
@@ -599,7 +599,7 @@ p {
 
 .dashboard-primary-button {
   color: white;
-  background: linear-gradient(135deg, #087fbe, #075080);
+  background: linear-gradient(135deg, #087fbe, #3497E3);
   box-shadow: 0 9px 22px rgba(7, 80, 128, 0.2);
 }
 
@@ -769,7 +769,7 @@ p {
 }
 
 .dashboard-text-link:hover {
-  color: #075080;
+  color: #3497E3;
   transform: translateX(2px);
 }
 
@@ -804,7 +804,7 @@ p {
   align-items: center;
   justify-content: center;
   color: white;
-  background: linear-gradient(135deg, #0f3b5c, #087fbe);
+  background: linear-gradient(135deg, #3497E3, #087fbe);
   border-radius: 12px;
   font-size: 12px;
   font-weight: 800;
@@ -1082,8 +1082,8 @@ p {
     ),
     linear-gradient(
       135deg,
-      #0f3b5c,
-      #092e4b
+      #3497E3,
+      #3497E3
     );
   border-radius: 16px;
   box-shadow: 0 12px 30px rgba(8, 45, 72, 0.14);
@@ -1341,8 +1341,8 @@ p {
     ),
     linear-gradient(
       180deg,
-      #0f3b5c 0%,
-      #092f4c 100%
+      #3497E3 0%,
+      #3497E3 100%
     ) !important;
   color: #ffffff !important;
 }
@@ -1466,7 +1466,7 @@ p {
 .documents-page-header h2 {
   margin: 0 0 9px;
 
-  color: #102b45;
+  color: #3497E3;
 
   font-size: 30px;
   font-weight: 750;
@@ -1666,7 +1666,7 @@ p {
 .document-card-body h3 {
   margin: 0 0 9px;
 
-  color: #102b45;
+  color: #3497E3;
 
   font-size: 18px;
 
@@ -1703,7 +1703,7 @@ p {
     linear-gradient(
       135deg,
       #078bcf,
-      #08649b
+      #3497E3
     );
 
   border-radius: 10px;
@@ -1864,7 +1864,7 @@ p {
 .documents-security h3 {
   margin: 0 0 4px;
 
-  color: #17364f;
+  color: #3497E3;
 
   font-size: 13px;
 }
@@ -1989,7 +1989,7 @@ body.tutorial-modal-open {
 
   border-radius: 50%;
 
-  color: #17364f;
+  color: #3497E3;
 
   background: rgba(255, 255, 255, 0.94);
 
@@ -2040,7 +2040,7 @@ body.tutorial-modal-open {
   background:
     linear-gradient(
       135deg,
-      #17364f,
+      #3497E3,
       #28769d
     );
 
@@ -2067,7 +2067,7 @@ body.tutorial-modal-open {
 .scroll-tutorial-heading h2 {
   margin: 0;
 
-  color: #17364f;
+  color: #3497E3;
 
   font-size: clamp(23px, 3vw, 32px);
 
@@ -2097,7 +2097,7 @@ body.tutorial-modal-open {
 
   border-radius: 17px;
 
-  background: #081722;
+  background: #3497E3;
 
   box-shadow:
     0 18px 45px rgba(15, 43, 62, 0.18);
@@ -2114,7 +2114,7 @@ body.tutorial-modal-open {
 
   object-fit: contain;
 
-  background: #081722;
+  background: #3497E3;
 }
 
 /* Footer */
@@ -2147,7 +2147,7 @@ body.tutorial-modal-open {
 
   color: #ffffff;
 
-  background: #17364f;
+  background: #3497E3;
 
   font-size: 12px;
 

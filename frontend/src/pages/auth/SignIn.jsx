@@ -712,7 +712,7 @@ export default function SignIn() {
 
         <p className="signin-signup">
           Don't have an account?{" "}
-          <Link to="/auth/sign-up">
+          <Link to="/auth/sign-up" state={location.state}>
             Create account
           </Link>
         </p>

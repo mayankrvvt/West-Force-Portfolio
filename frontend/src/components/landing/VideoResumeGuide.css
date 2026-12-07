@@ -1,17 +1,17 @@
 /*
  * Styles for VideoResumeGuide.jsx. Everything is scoped under .vrg.
  * Colours reuse your site's CSS variables when they exist and fall back
- * to the same values (navy #0d2b45, Canada red #d52b1e, step blue #008fe8).
+ * to the same values (navy #3497E3, Canada red #d52b1e, step blue #008fe8).
  */
 
 .vrg {
-  --vrg-navy: var(--color-primary, #0d2b45);
-  --vrg-navy-dark: var(--color-primary-dark, #081d30);
+  --vrg-navy: var(--color-primary, #3497E3);
+  --vrg-navy-dark: var(--color-primary-dark, #3497E3);
   --vrg-red: var(--canada-red, #d52b1e);
   --vrg-red-soft: var(--canada-red-soft, #fff5f4);
   --vrg-blue: #008fe8;
   --vrg-blue-soft: #eaf6fd;
-  --vrg-text: var(--color-text, #1d2939);
+  --vrg-text: var(--color-text, #3497E3);
   --vrg-muted: #657b96;
   --vrg-border: #dce5ef;
   --vrg-bg-soft: var(--color-background-soft, #f7f9fc);
@@ -54,7 +54,7 @@
   background:
     radial-gradient(circle at 78% 32%, rgba(213, 43, 30, 0.22), transparent 28%),
     radial-gradient(circle at 82% 78%, rgba(22, 79, 115, 0.55), transparent 34%),
-    linear-gradient(135deg, #071c2e, #0b304b 52%, #123e5c);
+    linear-gradient(135deg, #3497E3, #3497E3 52%, #3497E3);
 }
 
 .vrg-hero::before {
@@ -206,7 +206,7 @@
   max-height: 520px;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: #071c2e;
+  background: #3497E3;
   border: 1px solid var(--vrg-border);
   border-radius: 16px;
   box-shadow: 0 12px 32px rgba(16, 24, 40, 0.12);
@@ -294,7 +294,7 @@
 
 .vrg-step h2 {
   margin-bottom: 0;
-  color: #0b2944;
+  color: #3497E3;
   font-size: clamp(21px, 3vw, 25px);
   font-weight: 750;
   letter-spacing: -0.03em;

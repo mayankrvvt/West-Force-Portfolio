@@ -95,6 +95,10 @@
   object-fit: contain;
 }
 
+.footer .brand {
+  color: #ffffff;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -102,6 +106,14 @@
 
   margin-left: auto;
   margin-right: 32px;
+}
+
+.navbar-menu {
+  display: contents;
+}
+
+.navbar-menu-toggle {
+  display: none;
 }
 
 .nav-links a {
@@ -241,9 +253,9 @@
     ),
     linear-gradient(
       135deg,
-      #071c2e 0%,
-      #0d2b45 50%,
-      #123e60 100%
+      #3497E3 0%,
+      #3497E3 50%,
+      #3497E3 100%
     );
 }
 
@@ -537,7 +549,7 @@
 
   margin-right: 58px;
 
-  color: #31506c;
+  color: #3497E3;
 
   font-size: 15px;
   font-weight: 750;
@@ -918,7 +930,7 @@
 .service-card h3 {
   margin: 0 0 12px;
 
-  color: #0b2944;
+  color: #3497E3;
 
   font-family:
     -apple-system,
@@ -1166,7 +1178,7 @@
 .portfolio-feature-card h3 {
   margin: 0 0 12px;
 
-  color: #0b2944;
+  color: #3497E3;
 
   font-size: 21px;
   font-weight: 750;
@@ -1378,7 +1390,7 @@
 .how-it-works-step h3 {
   margin: 0 0 14px;
 
-  color: #0b2944;
+  color: #3497E3;
 
   font-size: 24px;
   font-weight: 750;
@@ -1482,7 +1494,7 @@
 
   margin: 0 auto;
 
-  color: #071a2e;
+  color: #3497E3;
 
   font-family:
     -apple-system,
@@ -1521,13 +1533,13 @@
   display: grid;
 
   grid-template-columns:
-    repeat(3, minmax(0, 1fr));
+    repeat(2, minmax(0, 1fr));
 
   gap: 20px;
 
   align-items: stretch;
 
-  max-width: 1180px;
+  max-width: 900px;
 
   margin: 0 auto;
 }
@@ -1725,7 +1737,7 @@
 .price-card-header h3 {
   margin: 0;
 
-  color: #081d32;
+  color: #3497E3;
 
   font-family:
     -apple-system,
@@ -1759,6 +1771,7 @@
 
 .price {
   display: flex;
+  flex-wrap: wrap;
 
   align-items: baseline;
 
@@ -1766,11 +1779,11 @@
 
   margin-top: 31px;
 
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .price strong {
-  color: #071a2e;
+  color: #3497E3;
 
   font-family:
     -apple-system,
@@ -1820,7 +1833,7 @@
 
   gap: 10px;
 
-  color: #10243a;
+  color: #3497E3;
 
   font-size: 16px;
   font-weight: 500;
@@ -1835,7 +1848,7 @@
 .price-features li:hover {
   transform: translateX(4px);
 
-  color: #071a2e;
+  color: #3497E3;
 }
 
 .feature-dot {
@@ -1874,7 +1887,7 @@
 
   background: #ffffff;
 
-  color: #081d32;
+  color: #3497E3;
 
   font-family:
     -apple-system,
@@ -2244,7 +2257,7 @@
 .auth-card .eyebrow {
   margin-bottom: 12px;
 
-  color: #075687;
+  color: #3497E3;
 
   font-size: 12px;
   font-weight: 800;
@@ -2255,7 +2268,7 @@
 .auth-card h1 {
   margin: 0 0 10px;
 
-  color: #0b2944;
+  color: #3497E3;
 
   font-size: 38px;
   font-weight: 800;
@@ -2313,7 +2326,7 @@
 
   gap: 8px;
 
-  color: #29445d;
+  color: #3497E3;
 
   font-size: 13px;
   font-weight: 700;
@@ -2334,7 +2347,7 @@
 
   padding: 13px 15px;
 
-  color: #0b2944;
+  color: #3497E3;
 
   background: #ffffff;
 
@@ -2390,7 +2403,7 @@
 }
 
 .auth-card .input-group label {
-  color: #29445d;
+  color: #3497E3;
 
   font-size: 13px;
   font-weight: 700;
@@ -2421,8 +2434,8 @@
   background:
     linear-gradient(
       135deg,
-      #0b3554,
-      #123f61
+      #3497E3,
+      #3497E3
     );
 
   box-shadow:
@@ -2446,8 +2459,8 @@
   background:
     linear-gradient(
       135deg,
-      #0d4167,
-      #0d4e7b
+      #3497E3,
+      #3497E3
     );
 
   box-shadow:
@@ -2495,7 +2508,7 @@
 }
 
 .auth-switch a {
-  color: #0b3554;
+  color: #3497E3;
 
   font-weight: 750;
 
@@ -2729,11 +2742,11 @@
 ========================================================= */
 
 .dashboard-layout {
-  --dashboard-navy: #0f3b5c;
-  --dashboard-navy-dark: #082b45;
+  --dashboard-navy: #3497E3;
+  --dashboard-navy-dark: #3497E3;
   --dashboard-blue: #087fbe;
   --dashboard-blue-light: #eaf6fd;
-  --dashboard-text: #102b45;
+  --dashboard-text: #3497E3;
   --dashboard-muted: #71869d;
   --dashboard-border: #dfe8ef;
   --dashboard-bg: #f5f8fb;
@@ -2784,8 +2797,8 @@
   background:
     linear-gradient(
       135deg,
-      #071c2e,
-      #174e76
+      #3497E3,
+      #3497E3
     );
 
   font-size: 12px;
@@ -3247,7 +3260,7 @@ button {
       rgba(28, 99, 145, 0.32),
       transparent 32%
     ),
-    #0f3b5c;
+    #3497E3;
 }
 
 
@@ -3442,7 +3455,7 @@ button {
 .create-portfolio-eyebrow {
   margin: 0 0 14px;
 
-  color: #075b91;
+  color: #3497E3;
 
   font-size: 12px;
   font-weight: 800;
@@ -3453,7 +3466,7 @@ button {
 .create-portfolio-heading h1 {
   margin: 0 0 12px;
 
-  color: #0a2037;
+  color: #3497E3;
 
   font-size: clamp(36px, 5vw, 50px);
   line-height: 1.05;
@@ -3513,7 +3526,7 @@ button {
 
 
 .create-field label {
-  color: #102b45;
+  color: #3497E3;
 
   font-size: 14px;
   font-weight: 750;
@@ -3524,7 +3537,7 @@ button {
 .create-field textarea {
   width: 100%;
 
-  color: #102b45;
+  color: #3497E3;
 
   background: rgba(255, 255, 255, 0.9);
 
@@ -3616,7 +3629,7 @@ button {
     linear-gradient(
       135deg,
       #087fbe,
-      #075080
+      #3497E3
     );
 
   border: 0;
@@ -3794,7 +3807,7 @@ button {
       rgba(28, 99, 145, 0.32),
       transparent 32%
     ),
-    #0f3b5c;
+    #3497E3;
 }
 
 
@@ -4005,7 +4018,7 @@ button {
 .signin-eyebrow {
   margin: 0 0 14px;
 
-  color: #075b91;
+  color: #3497E3;
 
   font-size: 12px;
   font-weight: 800;
@@ -4017,7 +4030,7 @@ button {
 .signin-heading h1 {
   margin: 0 0 12px;
 
-  color: #0a2037;
+  color: #3497E3;
 
   font-size: clamp(38px, 5vw, 50px);
 
@@ -4104,7 +4117,7 @@ button {
 
 
 .signin-field label {
-  color: #102b45;
+  color: #3497E3;
 
   font-size: 14px;
 
@@ -4119,7 +4132,7 @@ button {
 
   padding: 0 16px;
 
-  color: #102b45;
+  color: #3497E3;
 
   background: rgba(255, 255, 255, 0.9);
 
@@ -4193,7 +4206,7 @@ button {
 
 
 .signin-forgot:hover {
-  color: #075080;
+  color: #3497E3;
 
   transform: translateX(2px);
 }
@@ -4226,7 +4239,7 @@ button {
     linear-gradient(
       135deg,
       #087fbe,
-      #075080
+      #3497E3
     );
 
   border: 0;
@@ -4354,7 +4367,7 @@ button {
 
 
 .signin-signup a {
-  color: #103f60;
+  color: #3497E3;
 
   font-weight: 800;
 
@@ -4463,7 +4476,7 @@ button {
       rgba(28, 99, 145, 0.32),
       transparent 32%
     ),
-    #0f3b5c;
+    #3497E3;
 }
 
 
@@ -4674,7 +4687,7 @@ button {
 .signup-eyebrow {
   margin: 0 0 14px;
 
-  color: #075b91;
+  color: #3497E3;
 
   font-size: 12px;
 
@@ -4687,7 +4700,7 @@ button {
 .signup-heading h1 {
   margin: 0 0 12px;
 
-  color: #0a2037;
+  color: #3497E3;
 
   font-size: clamp(38px, 5vw, 50px);
 
@@ -4756,7 +4769,7 @@ button {
 
 
 .signup-field label {
-  color: #102b45;
+  color: #3497E3;
 
   font-size: 14px;
 
@@ -4771,7 +4784,7 @@ button {
 
   padding: 0 16px;
 
-  color: #102b45;
+  color: #3497E3;
 
   background: rgba(255, 255, 255, 0.9);
 
@@ -4852,7 +4865,7 @@ button {
     linear-gradient(
       135deg,
       #087fbe,
-      #075080
+      #3497E3
     );
 
   border: 0;
@@ -4980,7 +4993,7 @@ button {
 
 
 .signup-login a {
-  color: #103f60;
+  color: #3497E3;
 
   font-weight: 800;
 
@@ -5084,7 +5097,7 @@ button {
 .documents-intro h2 {
   margin: 5px 0 8px;
 
-  color: #102b45;
+  color: #3497E3;
 
   font-size: 30px;
   line-height: 1.15;
@@ -5294,7 +5307,7 @@ button {
 .document-card-content h3 {
   margin: 0 0 9px;
 
-  color: #102b45;
+  color: #3497E3;
 
   font-size: 18px;
   line-height: 1.25;
@@ -5332,7 +5345,7 @@ button {
     linear-gradient(
       135deg,
       #078bcf,
-      #08649b
+      #3497E3
     );
 
   border-radius: 10px;
@@ -5499,7 +5512,7 @@ button {
 .documents-security h3 {
   margin: 0 0 3px;
 
-  color: #17364f;
+  color: #3497E3;
 
   font-size: 13px;
 }
@@ -5574,7 +5587,7 @@ button {
 
 .documents-header h2 {
   margin: 0 0 9px;
-  color: #102b45;
+  color: #3497E3;
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -5688,7 +5701,7 @@ button {
 
 .document-card-content h3 {
   margin: 0 0 7px;
-  color: #102b45;
+  color: #3497E3;
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.025em;
@@ -5761,7 +5774,7 @@ button {
   display: block;
   max-width: 180px;
   overflow: hidden;
-  color: #102b45;
+  color: #3497E3;
   font-size: 10px;
   font-weight: 750;
   text-overflow: ellipsis;
@@ -5832,7 +5845,7 @@ button {
 .documents-note strong {
   display: block;
   margin-bottom: 3px;
-  color: #102b45;
+  color: #3497E3;
   font-size: 11px;
 }
 
@@ -5896,8 +5909,8 @@ button {
   --canada-red-dark: #b51f16;
   --canada-red-soft: #fff5f4;
   --canada-red-pale: #fffafa;
-  --canada-navy: #0b2d45;
-  --canada-blue: #164f73;
+  --canada-navy: #3497E3;
+  --canada-blue: #3497E3;
 }
 
 /* A quiet Canadian red-white rule appears throughout the site. */
@@ -5990,7 +6003,7 @@ button {
       rgba(213,43,30,.12) 100%),
     radial-gradient(circle at 78% 32%, rgba(213,43,30,.22), transparent 25%),
     radial-gradient(circle at 82% 75%, rgba(22,79,115,.55), transparent 32%),
-    linear-gradient(135deg, #071c2e 0%, #0b304b 52%, #123e5c 100%);
+    linear-gradient(135deg, #3497E3 0%, #3497E3 52%, #3497E3 100%);
 }
 
 .hero::after {
@@ -6256,7 +6269,7 @@ button {
   background:
     radial-gradient(circle at 10% 0%, rgba(213,43,30,.22), transparent 30%),
     radial-gradient(circle at 90% 100%, rgba(213,43,30,.10), transparent 28%),
-    linear-gradient(180deg, #0f3b5c 0%, #092f4c 100%);
+    linear-gradient(180deg, #3497E3 0%, #3497E3 100%);
   border-right: 3px solid rgba(213,43,30,.7);
 }
 
@@ -6374,7 +6387,7 @@ button {
   background:
     radial-gradient(circle at 15% 10%, rgba(31, 122, 190, 0.18), transparent 30%),
     radial-gradient(circle at 85% 20%, rgba(20, 105, 165, 0.14), transparent 28%),
-    linear-gradient(135deg, #0b3b5c 0%, #104b70 45%, #0a3552 100%);
+    linear-gradient(135deg, #3497E3 0%, #3497E3 45%, #3497E3 100%);
   box-sizing: border-box;
 }
 
@@ -6462,7 +6475,7 @@ button {
 }
 
 .builder-progress-heading span {
-  color: #18334b;
+  color: #3497E3;
   font-size: 14px;
   font-weight: 700;
 }
@@ -6533,12 +6546,12 @@ button {
 
 .builder-step:hover:not(:disabled) {
   background: #eef6fa;
-  color: #0c5d89;
+  color: #3497E3;
 }
 
 .builder-step.active {
   background: #e8f4fa;
-  color: #075c8c;
+  color: #3497E3;
   font-weight: 800;
 }
 
@@ -6621,7 +6634,7 @@ button {
 
 .builder-content-header h1 {
   margin: 0;
-  color: #102d45;
+  color: #3497E3;
   font-size: clamp(32px, 4vw, 52px);
   line-height: 1.04;
   letter-spacing: -0.045em;
@@ -6641,7 +6654,7 @@ button {
   padding: 8px 12px;
   border-radius: 999px;
   background: #eaf4f9;
-  color: #12658e;
+  color: #3497E3;
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
@@ -6681,7 +6694,7 @@ button {
 }
 
 .builder-field > span {
-  color: #1d3448;
+  color: #3497E3;
   font-size: 13px;
   font-weight: 800;
 }
@@ -6700,7 +6713,7 @@ button {
   border-radius: 10px;
   outline: none;
   background: #ffffff;
-  color: #193348;
+  color: #3497E3;
   font-family: inherit;
   font-size: 14px;
   transition:
@@ -6790,7 +6803,7 @@ button {
 
 .builder-photo-copy strong {
   display: block;
-  color: #1d3548;
+  color: #3497E3;
   font-size: 14px;
 }
 
@@ -6829,7 +6842,7 @@ button {
   outline: 0;
   padding: 12px;
   font-size: 15px;
-  color: #1d3548;
+  color: #3497E3;
   background: transparent;
 }
 
@@ -6854,7 +6867,7 @@ button {
 }
 
 .builder-availability-card strong {
-  color: #1d3548;
+  color: #3497E3;
   font-size: 14px;
 }
 
@@ -6916,7 +6929,7 @@ button {
 }
 
 .builder-toggle > strong {
-  color: #1d3548;
+  color: #3497E3;
   font-size: 13px;
 }
 
@@ -6935,7 +6948,7 @@ button {
   border: 1px solid #bdd4e1;
   border-radius: 9px;
   background: #ffffff;
-  color: #17658d;
+  color: #3497E3;
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
@@ -7030,7 +7043,7 @@ button {
 
 .builder-back:hover:not(:disabled) {
   background: #f3f7f9;
-  color: #27465d;
+  color: #3497E3;
 }
 
 .builder-back:disabled {
@@ -7074,7 +7087,7 @@ button {
 
 .repeatable-header h2 {
   margin: 0;
-  color: #1b3449;
+  color: #3497E3;
   font-size: 20px;
 }
 
@@ -7123,7 +7136,7 @@ button {
 
 .repeat-card-heading strong,
 .builder-repeatable-card-header strong {
-  color: #1b3449;
+  color: #3497E3;
   font-size: 16px;
 }
 
@@ -7181,7 +7194,7 @@ button {
 
 .builder-empty-state strong {
   display: block;
-  color: #1d3548;
+  color: #3497E3;
   font-size: 16px;
 }
 
@@ -7209,7 +7222,7 @@ button {
   border: 1px dashed #cbd8df;
   border-radius: 10px;
   background: #ffffff;
-  color: #17658d;
+  color: #3497E3;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -7374,7 +7387,7 @@ button {
 }
 
 .resume-upload-box strong {
-  color: #18374e;
+  color: #3497E3;
   font-size: 14px;
 }
 
@@ -7415,7 +7428,7 @@ button {
 .builder-section-intro strong {
   display: block;
   margin-bottom: 4px;
-  color: #172b36;
+  color: #3497E3;
   font-size: 14px;
 }
 
@@ -7477,7 +7490,7 @@ button {
 }
 
 .review-ring strong {
-  color: #17313e;
+  color: #3497E3;
   font-size: 19px;
   line-height: 1;
 }
@@ -7490,7 +7503,7 @@ button {
 
 .review-completion-copy h2 {
   margin: 0 0 6px;
-  color: #172b36;
+  color: #3497E3;
   font-size: 20px;
 }
 
@@ -7577,7 +7590,7 @@ button {
 .review-card-content strong {
   display: block;
   margin-bottom: 4px;
-  color: #172b36;
+  color: #3497E3;
   font-size: 14px;
 }
 
@@ -7790,9 +7803,9 @@ button {
     ),
     linear-gradient(
       135deg,
-      #0b3b5c 0%,
-      #104b70 45%,
-      #0a3552 100%
+      #3497E3 0%,
+      #3497E3 45%,
+      #3497E3 100%
     );
 }
 
@@ -7900,7 +7913,7 @@ button {
 }
 
 .builder-progress-heading span {
-  color: #18334b;
+  color: #3497E3;
 
   font-size: 14px;
   font-weight: 700;
@@ -8004,12 +8017,12 @@ button {
 
 .builder-step:hover:not(:disabled) {
   background: #eef6fa;
-  color: #0c5d89;
+  color: #3497E3;
 }
 
 .builder-step.active {
   background: #e8f4fa;
-  color: #075c8c;
+  color: #3497E3;
   font-weight: 800;
 }
 
@@ -8118,7 +8131,7 @@ button {
 .builder-content-header h1 {
   margin: 0;
 
-  color: #102d45;
+  color: #3497E3;
 
   font-size: clamp(
     32px,
@@ -8153,7 +8166,7 @@ button {
 
   background: #eaf4f9;
 
-  color: #12658e;
+  color: #3497E3;
 
   font-size: 12px;
   font-weight: 800;
@@ -8215,7 +8228,7 @@ button {
 }
 
 .builder-field > span {
-  color: #1d3448;
+  color: #3497E3;
 
   font-size: 13px;
   font-weight: 800;
@@ -8241,7 +8254,7 @@ button {
 
   background: #ffffff;
 
-  color: #193348;
+  color: #3497E3;
 
   font-family: inherit;
   font-size: 14px;
@@ -8340,7 +8353,7 @@ button {
 
   margin-bottom: 5px;
 
-  color: #17354c;
+  color: #3497E3;
 
   font-size: 15px;
 }
@@ -8375,7 +8388,7 @@ button {
 
   background: #ffffff;
 
-  color: #17658d;
+  color: #3497E3;
 
   font-family: inherit;
 
@@ -8432,7 +8445,7 @@ button {
 }
 
 .builder-toggle strong {
-  color: #1d3548;
+  color: #3497E3;
 
   font-size: 13px;
 }
@@ -8528,7 +8541,7 @@ button {
 .builder-back:hover:not(:disabled) {
   background: #f3f7f9;
 
-  color: #27465d;
+  color: #3497E3;
 }
 
 .builder-back:disabled {
@@ -8586,7 +8599,7 @@ button {
 .repeatable-header h2 {
   margin: 0 0 5px;
 
-  color: #1b3449;
+  color: #3497E3;
 
   font-size: 20px;
 }
@@ -8633,7 +8646,7 @@ button {
 }
 
 .repeat-card-heading strong {
-  color: #1b3449;
+  color: #3497E3;
 
   font-size: 16px;
 }
@@ -8774,7 +8787,7 @@ button {
 }
 
 .resume-upload-box strong {
-  color: #18374e;
+  color: #3497E3;
 
   font-size: 14px;
 }
@@ -8862,7 +8875,7 @@ button {
 
   margin-bottom: 4px;
 
-  color: #1b3549;
+  color: #3497E3;
 
   font-size: 13px;
   font-weight: 800;
@@ -8947,7 +8960,7 @@ button {
 
   background: #edf5f9;
 
-  color: #126a94;
+  color: #3497E3;
 
   font-size: 10px;
   font-weight: 900;
@@ -8962,7 +8975,7 @@ button {
 }
 
 .social-field-label strong {
-  color: #1d3548;
+  color: #3497E3;
 
   font-size: 13px;
 }
@@ -8987,7 +9000,7 @@ button {
 
   outline: none;
 
-  color: #193348;
+  color: #3497E3;
 
   font-family: inherit;
 
@@ -9062,7 +9075,7 @@ button {
 .review-completion h2 {
   margin: 0;
 
-  color: #19364c;
+  color: #3497E3;
 
   font-size: 21px;
 }
@@ -9093,7 +9106,7 @@ button {
 }
 
 .review-ring strong {
-  color: #116d99;
+  color: #3497E3;
 
   font-size: 17px;
 }
@@ -9162,7 +9175,7 @@ button {
 .review-card strong {
   display: block;
 
-  color: #213a4d;
+  color: #3497E3;
 
   font-size: 13px;
 }
@@ -9553,7 +9566,7 @@ button {
 
 .skill-level-row strong {
   min-width: 48px;
-  color: #17658d;
+  color: #3497E3;
   font-size: 14px;
   font-weight: 800;
   text-align: right;
@@ -9592,7 +9605,7 @@ button {
 .builder-upload-content strong {
   display: block;
   margin-bottom: 4px;
-  color: #172b36;
+  color: #3497E3;
   font-size: 14px;
 }
 
@@ -9661,7 +9674,7 @@ button {
 
 .dashboard-welcome h2 {
   margin: 0;
-  color: #172b36;
+  color: #3497E3;
   font-size: 30px;
   line-height: 1.2;
 }
@@ -9704,7 +9717,7 @@ button {
 .dashboard-secondary-button {
   border: 1px solid #d5e0e5;
   background: #ffffff;
-  color: #24404e;
+  color: #3497E3;
 }
 
 .dashboard-secondary-button:hover {
@@ -9734,7 +9747,7 @@ button {
 
 .dashboard-panel-heading h3 {
   margin: 0;
-  color: #172b36;
+  color: #3497E3;
   font-size: 19px;
 }
 
@@ -9808,7 +9821,7 @@ button {
 }
 
 .dashboard-check-item.is-complete p {
-  color: #294653;
+  color: #3497E3;
   font-weight: 600;
 }
 
@@ -9850,7 +9863,7 @@ button {
 
 .dashboard-status-content strong {
   display: block;
-  color: #203944;
+  color: #3497E3;
   font-size: 14px;
 }
 
@@ -9918,7 +9931,7 @@ button {
 
 .portfolio-mini-copy h4 {
   margin: 0;
-  color: #172b36;
+  color: #3497E3;
   font-size: 25px;
 }
 
@@ -10077,7 +10090,7 @@ button {
 
 .dashboard-snapshot-card strong {
   display: block;
-  color: #203944;
+  color: #3497E3;
   font-size: 19px;
 }
 

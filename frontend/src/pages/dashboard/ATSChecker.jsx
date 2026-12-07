@@ -226,7 +226,7 @@ function ATSResult({ result }) {
         <div className="product-score-ring" style={{ "--score": `${result.score}%` }}>
           <span>{result.score}</span>
         </div>
-        <h2 style={{ margin: "0 0 5px", color: "#17344e" }}>ATS compatibility score</h2>
+        <h2 style={{ margin: "0 0 5px", color: "#3497E3" }}>ATS compatibility score</h2>
         <p style={{ margin: 0, color: "#8394a5", fontSize: 11 }}>
           {result.hasJobDescription ? "Based on this resume and target job description." : "Based on resume structure and readable content. Add a job description for keyword matching."}
         </p>

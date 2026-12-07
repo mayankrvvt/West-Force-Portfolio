@@ -20,7 +20,7 @@
   border-radius: 22px;
   background: #fff;
   box-shadow: 0 28px 90px rgba(5, 19, 35, 0.32);
-  color: #17344e;
+  color: #3497E3;
 }
 
 .payment-modal-close {
@@ -134,7 +134,7 @@
 
 .payment-plan-card button:hover,
 .payment-button-primary:hover {
-  background: #06699f;
+  background: #3497E3;
 }
 
 .payment-plan-card button:disabled,
@@ -223,7 +223,7 @@
   border: 1px solid #d7e2eb;
   border-radius: 9px;
   background: #fff;
-  color: #17344e;
+  color: #3497E3;
   font: inherit;
 }
 

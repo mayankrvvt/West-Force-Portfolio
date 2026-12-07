@@ -8,11 +8,11 @@
 ========================================= */
 
 :root {
-  --navy: #111e39;
-  --navy-deep: #0b1428;
-  --navy-soft: #1b2b4c;
+  --navy: #3497E3;
+  --navy-deep: #3497E3;
+  --navy-soft: #3497E3;
 
-  --ink: #17233b;
+  --ink: #3497E3;
 
   --muted: #6c7890;
   --muted-light: #9aa6b8;
@@ -654,7 +654,7 @@ img {
 .portfolio-hero h2 {
   margin: 20px 0 16px;
 
-  color: #365276;
+  color: #3497E3;
 
   font-family: Manrope, sans-serif;
 
@@ -1197,9 +1197,9 @@ img {
     ),
     linear-gradient(
       135deg,
-      #0b1428 0%,
-      #111e39 55%,
-      #203b65 100%
+      #3497E3 0%,
+      #3497E3 55%,
+      #3497E3 100%
     );
 }
 
@@ -1464,7 +1464,7 @@ img {
 
   border-radius: 18px;
 
-  background: #050b17;
+  background: #3497E3;
 
   box-shadow:
     0 30px 90px
@@ -1479,7 +1479,7 @@ img {
 
   max-height: 78vh;
 
-  background: #050b17;
+  background: #3497E3;
 }
 
 
@@ -2058,7 +2058,7 @@ img {
     linear-gradient(
       135deg,
       var(--navy),
-      #1d3155
+      #3497E3
     );
 
   color: #fff;
@@ -2722,7 +2722,7 @@ img {
   margin: 0 0 5px;
   font-size: 18px;
   font-weight: 700;
-  color: #19344c;
+  color: #3497E3;
 }
 
 .documents-pin-title p {
@@ -2764,7 +2764,7 @@ img {
 .documents-pin-field label {
   display: block;
   margin-bottom: 8px;
-  color: #203b53;
+  color: #3497E3;
   font-size: 14px;
   font-weight: 700;
 }
@@ -2801,7 +2801,7 @@ img {
   border: 0;
   outline: none;
   background: transparent;
-  color: #17334b;
+  color: #3497E3;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 5px;
@@ -2919,7 +2919,7 @@ img {
   border: 1px solid #c9d9e4;
   border-radius: 9px;
   background: #ffffff;
-  color: #28617f;
+  color: #3497E3;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;

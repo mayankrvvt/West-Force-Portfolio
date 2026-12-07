@@ -3,7 +3,7 @@
   width: 100%;
   min-height: 100%;
   background: #ffffff;
-  color: #173752;
+  color: #3497E3;
 }
 
 .portfolio-sidebar {
@@ -14,7 +14,7 @@
   min-height: 100%;
   flex: 0 0 220px;
   padding: 30px 18px;
-  background: #0d3857;
+  background: #3497E3;
   color: white;
 }
 
@@ -107,7 +107,7 @@
   background:
     linear-gradient(
       135deg,
-      #123f60,
+      #3497E3,
       #176c99
     );
   color: white;
@@ -230,7 +230,7 @@
 
 .portfolio-section-title h2 {
   margin: 0;
-  color: #143750;
+  color: #3497E3;
   font-size: 30px;
   line-height: 1.15;
 }
@@ -362,7 +362,7 @@
 .portfolio-timeline-content h3,
 .portfolio-info-card h3 {
   margin: 8px 0 4px;
-  color: #173752;
+  color: #3497E3;
   font-size: 19px;
 }
 
@@ -406,7 +406,7 @@
   border: 1px solid #d8e8ef;
   border-radius: 50px;
   background: #f4fafc;
-  color: #176b91;
+  color: #3497E3;
   font-size: 11px;
   font-weight: 700;
 }
@@ -440,7 +440,7 @@
 }
 
 .portfolio-document strong {
-  color: #173752;
+  color: #3497E3;
   font-size: 13px;
 }
 
@@ -469,7 +469,7 @@
 
 .portfolio-resume-card h3 {
   margin: 8px 0 5px;
-  color: #173752;
+  color: #3497E3;
   font-size: 19px;
 }
 
@@ -512,7 +512,7 @@
 
 .portfolio-social-link strong {
   margin-top: 5px;
-  color: #176b91;
+  color: #3497E3;
   font-size: 12px;
 }
 

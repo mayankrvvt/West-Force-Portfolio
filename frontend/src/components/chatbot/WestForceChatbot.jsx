@@ -10,6 +10,9 @@ import {
 
 import { useApp } from "../../app/providers";
 import { auth } from "../../firebase/firebase";
+import { portfolioFeatures, howItWorks } from "../../constants/siteData";
+import { plans } from "../../constants/pricingData";
+import { services } from "../../constants/servicesData";
 import { apiRequest } from "../../utils/api";
 import "../../styles/chatbot.css";
 
@@ -26,8 +29,7 @@ import "../../styles/chatbot.css";
 
 const WELCOME_MESSAGE = {
   role: "model",
-  text:
-    "Hi! I’m the WestForce AI Assistant. I can help with WestForce services, Canadian resumes, ATS preparation, jobs, interviews, and career questions. How can I help?",
+  text: "Hello! How can I help you today?",
 };
 
 /*
@@ -47,14 +49,14 @@ const LOCAL_RESPONSES = [
     test: /^(hi|hello|hey|hiya|howdy|good morning|good afternoon|good evening)\b/i,
 
     response:
-      "Hello! 👋 I’m WestForce AI. I can help you with WestForce services, Canadian resumes, ATS preparation, jobs, interviews, and general career questions.",
+      "Hello! I’m WestForce AI. I can help with WestForce services, portfolios, plans, and how to get started. What would you like to know?",
   },
 
   {
     test: /^(who are you|what are you|what is westforce ai|tell me about yourself)\??$/i,
 
     response:
-      "I’m WestForce AI, the career assistant for the WestForce platform. I can help you understand WestForce features and services, improve your resume, prepare for ATS screening, explore Canadian career opportunities, prepare for interviews, and answer general career questions.",
+      "I’m WestForce AI, the website assistant for WestForce. I can answer questions about our services, professional portfolios, pricing, and how the platform works.",
   },
 
   {
@@ -62,7 +64,7 @@ const LOCAL_RESPONSES = [
       /^(what can you do|how can you help|what do you help with|help me|what can i ask you)\??$/i,
 
     response:
-      "I can help with:\n\n• Canadian-style resume preparation\n• ATS optimization\n• Resume improvement\n• Job-application guidance\n• Interview preparation\n• Canadian career questions\n• WestForce portfolio features\n• Professional portfolio preparation\n• General RCIP employment-support information\n• Career planning and job-search guidance\n\nFor more specific questions, I can use Gemini to provide a more detailed response.",
+      "I can answer questions about WestForce services, portfolio features, pricing, and how to create and share your portfolio. You can also ask about any service listed on this website.",
   },
 
   {
@@ -70,63 +72,58 @@ const LOCAL_RESPONSES = [
       /^(what is westforce|tell me about westforce|what does westforce do|what is westforce portfolio)\??$/i,
 
     response:
-      "WestForce is a career and professional portfolio platform designed to help candidates present their professional profile, create and improve resumes, prepare for job applications, discover opportunities, prepare for interviews, and organize professional information in one place.",
-  },
-
-  {
-    test:
-      /^(what is an ats|what does ats mean|what is ats|ats meaning)\??$/i,
-
-    response:
-      "ATS stands for Applicant Tracking System. Many employers use ATS software to scan, organize, and filter job applications. An ATS-friendly resume generally uses clear headings, relevant job-specific keywords, simple formatting, readable sections, and content that accurately reflects your experience.",
-  },
-
-  {
-    test:
-      /^(what is a resume|what is cv|what is a cv|what is resume)\??$/i,
-
-    response:
-      "A resume is a concise professional document that presents your skills, education, experience, projects, achievements, and other relevant qualifications to an employer. For most applications, your resume should be tailored to the specific job rather than using exactly the same version for every position.",
-  },
-
-  {
-    test:
-      /^(why do i need a resume|why is a resume important|why should i make a resume)\??$/i,
-
-    response:
-      "Your resume gives an employer a quick overview of your qualifications and helps them decide whether your profile matches a role. A strong resume should clearly communicate your relevant skills, experience, projects, achievements, and education.",
-  },
-
-  {
-    test:
-      /^(what is a portfolio|why do i need a portfolio|why should i make a portfolio|what is professional portfolio)\??$/i,
-
-    response:
-      "A professional portfolio gives employers a structured view of your profile, experience, education, skills, projects, resume, certificates, and other relevant professional information. WestForce provides a shareable portfolio format for presenting this information professionally.",
-  },
-
-  {
-    test:
-      /^(what is ats optimization|how does ats work|how can ats help)\??$/i,
-
-    response:
-      "ATS optimization means structuring your resume so that applicant-tracking software can read and interpret it correctly. Common practices include using standard section headings, relevant keywords from the job description, readable formatting, measurable achievements, and avoiding unnecessary graphics or complicated layouts.",
-  },
-
-  {
-    test:
-      /^(what services does westforce offer|what services does westforce provide|westforce services)\??$/i,
-
-    response:
-      "WestForce can help candidates with professional portfolio creation, resume preparation and enhancement, ATS-focused resume guidance, job discovery, job-application preparation, interview preparation, professional document organization, and career-related guidance.",
+      "WestForce helps candidates present their professional profile through a shareable portfolio, with services and tools for resumes, skills reports, coaching, employer matching, and career preparation.",
   },
 
   {
     test:
       /^(thanks|thank you|thanks a lot|thx|thankyou|appreciate it)([.! ]*)$/i,
 
-    response:
-      "You’re welcome! 😊 If you have another resume, career, interview, job-search, or WestForce question, just ask me.",
+    response: "You’re welcome! Is there anything else about WestForce I can help with?",
+  },
+
+  {
+    test: /^(bye|goodbye|see you|see ya|talk to you later)([.! ]*)$/i,
+
+    response: "Goodbye! Feel free to come back if you have questions about WestForce.",
+  },
+  {
+    test: /^(what services (does|do) westforce (offer|provide)|westforce services|what services do you offer)\??$/i,
+    response: `WestForce offers:\n\n${services
+      .map(({ title, description }) => `• ${title}: ${description}`)
+      .join("\n\n")}`,
+  },
+  {
+    test: /^(how does (the )?portfolio work|how do i create (a )?(portfolio|profile)|how does it work|how do i get started)\??$/i,
+    response: `Getting started is simple:\n\n${howItWorks
+      .map(({ number, title, description }) => `${number}. ${title}: ${description}`)
+      .join("\n\n")}`,
+  },
+  {
+    test: /^(what is included|what do i get|what is included in (a |the )?(solo|group|portfolio|plan)|what features are included|what does (the )?(solo|group|group of 5|solo plan|group plan) include)\??$/i,
+    response: `Plan features:\n\n${plans
+      .map((plan) => `• ${plan.name}: ${plan.features.join("; ")}`)
+      .join("\n\n")}`,
+  },
+  {
+    test: /^(what can i include in (my )?(portfolio|profile)|what features does (the )?portfolio have|what can a portfolio include)\??$/i,
+    response: `Your portfolio can include:\n\n${portfolioFeatures
+      .map(({ title, description }) => `• ${title}: ${description}`)
+      .join("\n\n")}`,
+  },
+  {
+    test: /^(how much does (it|westforce|a portfolio) cost|what are the prices|what is the pricing|pricing|how much is (the )?(solo|group of 5) plan)\??$/i,
+    response: `WestForce plans:\n\n${plans
+      .map((plan) => `• ${plan.name}: $${plan.price} CAD per person`)
+      .join("\n")}\n\nThese are one-time fees, not monthly subscriptions. The Group of 5 plan is priced per person.`,
+  },
+  {
+    test: /^(is there a monthly fee|is it a subscription|do you have a subscription)\??$/i,
+    response: "No. WestForce plans have a one-time fee, with no monthly subscription. Prices are listed in CAD on the Pricing page.",
+  },
+  {
+    test: /^(what is (the )?passcode|why does (my )?portfolio need a passcode|who can see my portfolio)\??$/i,
+    response: "Your portfolio link is protected by a passcode. You share the link and passcode with employers you want to view your portfolio.",
   },
 
   {
@@ -149,9 +146,9 @@ const LOCAL_RESPONSES = [
 
 const SUGGESTIONS = [
   "What services does WestForce offer?",
-  "How can you improve my Canadian resume?",
-  "How does WestForce help with RCIP jobs?",
-  "How do I prepare for a Canadian interview?",
+  "How does the portfolio work?",
+  "What is included in a plan?",
+  "What are the prices?",
 ];
 
 /*
@@ -182,7 +179,7 @@ function getLocalResponse(message) {
 
 export default function WestForceChatbot() {
   const { openPaymentModal } = useApp();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
   const [input, setInput] = useState("");
 
@@ -245,58 +242,21 @@ export default function WestForceChatbot() {
       return;
     }
 
-    if (auth.currentUser) {
-      try {
-        const entitlement = await apiRequest("/api/payments/me");
-
-        if (!entitlement.isPaid) {
-          openPaymentModal(
-            "Choose a plan to use the WestForce AI assistant."
-          );
-          return;
-        }
-      } catch (entitlementError) {
-        setError(
-          entitlementError.message ||
-            "Unable to verify your access. Please try again."
-        );
-        return;
-      }
-    }
-
     /*
     |--------------------------------------------------------------------------
-    | Reset input
-    |--------------------------------------------------------------------------
-    */
-
-    setInput("");
-
-    setError("");
-
-    /*
-    |--------------------------------------------------------------------------
-    | Add user message
-    |--------------------------------------------------------------------------
-    */
-
-    setMessages((current) => [
-      ...current,
-      {
-        role: "user",
-        text: message,
-      },
-    ]);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Check local generic responses
+    | Answer website FAQs locally
     |--------------------------------------------------------------------------
     */
 
     const localResponse = getLocalResponse(message);
 
     if (localResponse) {
+      setInput("");
+      setError("");
+      setMessages((current) => [
+        ...current,
+        { role: "user", text: message },
+      ]);
       setLoading(true);
 
       /*
@@ -319,6 +279,32 @@ export default function WestForceChatbot() {
 
       return;
     }
+
+    if (auth.currentUser) {
+      try {
+        const entitlement = await apiRequest("/api/payments/me");
+
+        if (!entitlement.isPaid) {
+          openPaymentModal(
+            "Choose a plan to use the WestForce AI assistant."
+          );
+          return;
+        }
+      } catch (entitlementError) {
+        setError(
+          entitlementError.message ||
+            "Unable to verify your access. Please try again."
+        );
+        return;
+      }
+    }
+
+    setInput("");
+    setError("");
+    setMessages((current) => [
+      ...current,
+      { role: "user", text: message },
+    ]);
 
     /*
     |--------------------------------------------------------------------------
@@ -514,7 +500,7 @@ export default function WestForceChatbot() {
 
                 <span>
                   <i />
-                  Career Assistant
+                  Website Assistant
                 </span>
               </div>
             </div>
@@ -557,7 +543,7 @@ export default function WestForceChatbot() {
               <Sparkles size={16} />
 
               <span>
-                Ask about WestForce or your Canadian career.
+                Ask about WestForce services, portfolios, plans, or how the website works.
               </span>
             </div>
 
@@ -631,7 +617,7 @@ export default function WestForceChatbot() {
               ]?.role === "model" && (
                 <div className="westforce-chatbot-suggestions">
                   <div className="westforce-chatbot-suggestions-label">
-                    You can also ask
+                    FAQs
                   </div>
 
                   <div className="westforce-chatbot-suggestions-list">
@@ -719,8 +705,7 @@ export default function WestForceChatbot() {
           */}
 
           <div className="westforce-chatbot-disclaimer">
-            AI responses may be imperfect. Immigration/legal requirements
-            should be verified with official sources or a qualified professional.
+            Answers are based on WestForce website information. Contact WestForce for details not listed here.
           </div>
         </section>
       )}

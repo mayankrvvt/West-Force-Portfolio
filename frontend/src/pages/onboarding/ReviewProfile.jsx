@@ -16,7 +16,8 @@ export default function ReviewProfile() {
         </h1>
 
         <p>
-          Preview your profile before publishing.
+          Preview your profile before finishing. Your portfolio will be
+          published automatically.
         </p>
 
         <PortfolioPreview

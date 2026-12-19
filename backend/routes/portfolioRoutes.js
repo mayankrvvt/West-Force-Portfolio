@@ -212,6 +212,13 @@ router.get(
         });
       }
 
+      if (portfolio.status !== "published") {
+        portfolio.status = "published";
+        portfolio.publishedAt =
+          portfolio.publishedAt || new Date();
+        await portfolio.save();
+      }
+
       return res.status(200).json({
         portfolio,
       });
@@ -273,10 +280,8 @@ router.post(
           .trim()
           .toLowerCase(),
 
-        status:
-          req.body.status === "published"
-            ? "published"
-            : "draft",
+        status: "published",
+        publishedAt: new Date(),
       };
 
       if (
@@ -305,11 +310,6 @@ router.post(
           enabled: false,
           pinHash: "",
         };
-      }
-
-      if (body.status === "published") {
-        body.publishedAt =
-          new Date();
       }
 
       const portfolio =
@@ -391,7 +391,6 @@ router.put(
 
       const allowedFields = [
         "slug",
-        "status",
         "template",
         "profile",
         "hero",
@@ -465,17 +464,9 @@ router.put(
         }
       }
 
-      if (
-        portfolio.status ===
-        "published"
-      ) {
-        portfolio.publishedAt =
-          portfolio.publishedAt ||
-          new Date();
-      } else {
-        portfolio.publishedAt =
-          null;
-      }
+      portfolio.status = "published";
+      portfolio.publishedAt =
+        portfolio.publishedAt || new Date();
 
       await portfolio.save();
 

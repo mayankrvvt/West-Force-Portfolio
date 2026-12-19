@@ -4,7 +4,6 @@ import {
   Download,
   Edit3,
   ExternalLink,
-  Globe2,
   Plus,
   ChevronLeft,
   ChevronRight,
@@ -26,9 +25,6 @@ export default function MyPortfolio() {
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState("");
-
-  const [publishing, setPublishing] =
-    useState(false);
 
   const [message, setMessage] =
     useState("");
@@ -89,7 +85,7 @@ export default function MyPortfolio() {
   ========================================================= */
 
   const publicUrl =
-    portfolio?.slug && portfolio.status === "published"
+    portfolio?.slug
       ? `${window.location.origin}/portfolio/${portfolio.slug}`
       : "";
 
@@ -124,72 +120,6 @@ export default function MyPortfolio() {
     }, 2500);
   };
 
-
-  /* =========================================================
-     PUBLISH PORTFOLIO
-  ========================================================= */
-
-  const publish = async () => {
-    try {
-      setPublishing(true);
-
-      const result =
-        await apiRequest(
-          "/api/portfolios/me",
-          {
-            method: "PUT",
-
-            body: JSON.stringify({
-              status: "published",
-            }),
-          }
-        );
-
-      const updated =
-        result?.portfolio ||
-        result?.data ||
-        result;
-
-      setPortfolio(updated);
-
-
-      if (updated?.slug) {
-        const url =
-          `${window.location.origin}/portfolio/${updated.slug}`;
-
-        try {
-          await navigator.clipboard.writeText(
-            url
-          );
-        } catch {
-          // Clipboard may be unavailable.
-        }
-      }
-
-
-      setMessage(
-        "Portfolio published. Public link copied."
-      );
-
-      setTimeout(() => {
-        setMessage("");
-      }, 3000);
-
-    } catch (err) {
-      console.error(
-        "Publish error:",
-        err
-      );
-
-      setMessage(
-        err.message ||
-        "Could not publish portfolio."
-      );
-
-    } finally {
-      setPublishing(false);
-    }
-  };
 
   const downloadPortfolio = () => {
     window.print();
@@ -311,7 +241,7 @@ export default function MyPortfolio() {
           </h1>
 
           <p>
-            Edit, publish, share and download
+            Edit, share and download
             the portfolio generated from your
             saved profile.
           </p>
@@ -509,45 +439,6 @@ export default function MyPortfolio() {
               </button>
 
 
-              {/* PUBLISH */}
-
-              <button
-                type="button"
-                className={
-                  `toolbar-button ${
-                    portfolio.status !== "published"
-                      ? "toolbar-highlight"
-                      : ""
-                  }`
-                }
-                onClick={publish}
-                  disabled={publishing}
-              >
-
-                <span>
-                  <Globe2 size={19} />
-                </span>
-
-                <div>
-
-                  <strong>
-                    {publishing
-                      ? "Publishing..."
-                      : "Publish Portfolio"}
-                  </strong>
-
-                  <small>
-                    {portfolio.status ===
-                    "published"
-                      ? "Refresh public version"
-                      : "Make your portfolio public"}
-                  </small>
-
-                </div>
-
-              </button>
-
-
               {/* COPY LINK */}
 
               <button
@@ -706,16 +597,6 @@ export default function MyPortfolio() {
                 }
               >
                 <Edit3 size={19} />
-              </button>
-
-
-              <button
-                type="button"
-                title="Publish Portfolio"
-                aria-label="Publish Portfolio"
-                onClick={publish}
-              >
-                <Globe2 size={19} />
               </button>
 
 

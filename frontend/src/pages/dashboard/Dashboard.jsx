@@ -65,7 +65,7 @@ export default function Dashboard() {
         <section className="product-card">
           <div className="product-card-header">
             <div><h2>Your professional portfolio</h2><p>Your live portfolio uses the Canadian template and your saved profile data.</p></div>
-            <span className="product-eyebrow">{data?.published ? "PUBLISHED" : "DRAFT"}</span>
+            <span className="product-eyebrow">{portfolio?.status === "published" ? "PUBLISHED" : "NOT CREATED"}</span>
           </div>
           <div className="product-portfolio-preview">
             <div>

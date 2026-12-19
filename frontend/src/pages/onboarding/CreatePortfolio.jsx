@@ -24,7 +24,7 @@ const STEP_STORAGE_KEY = "westforce_portfolio_step";
 
 const emptyPortfolio = {
   slug: "",
-  status: "draft",
+  status: "published",
   template: "default",
 
   profile: {
@@ -1436,9 +1436,7 @@ const [savingPortfolio, setSavingPortfolio] = useState(false);
 
       const finalData = {
         ...data,
-        status: portfolioExists
-          ? data.status
-          : "draft",
+        status: "published",
         documentProtection: data.documentProtection?.enabled
           ? {
               enabled: true,
@@ -1525,8 +1523,8 @@ const [savingPortfolio, setSavingPortfolio] = useState(false);
             <span className="save-dot" />
 
             {savedAt
-              ? "Draft saved in this session"
-              : "Saving draft..."}
+              ? "Progress saved in this session"
+              : "Saving progress..."}
           </div>
         </header>
 
@@ -3496,9 +3494,8 @@ function ReviewSection({
             <strong>Everything looks good.</strong>
 
             <p>
-              Your portfolio will be saved as a draft.
-              You can manage and publish it from the
-              dashboard.
+              Your portfolio will be published automatically when you
+              finish. You can edit it from the dashboard afterward.
             </p>
           </div>
         </div>

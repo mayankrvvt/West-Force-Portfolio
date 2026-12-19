@@ -442,7 +442,7 @@ const [savingPortfolio, setSavingPortfolio] = useState(false);
             ...(result.portfolio.profile || {}),
             imageUrl: result.portfolio.profile?.imageUrl?.startsWith("blob:")
               ? ""
-              : result.portfolio.profile?.imageUrl ||
+              : result.portfolio.profile?.imageUrl ??
                 current.profile.imageUrl,
           },
           hero: {
@@ -505,6 +505,32 @@ const [savingPortfolio, setSavingPortfolio] = useState(false);
     setData((current) =>
       setByPath(current, path, value)
     );
+  }
+
+  function removeProfilePhoto() {
+    setError("");
+    setData((current) => ({
+      ...current,
+      profile: {
+        ...current.profile,
+        imageUrl: "",
+        image: "",
+      },
+    }));
+  }
+
+  function removeIntroductionVideo() {
+    setError("");
+    setData((current) => ({
+      ...current,
+      about: {
+        ...current.about,
+        videoUrl: "",
+        videoPublicId: "",
+        videoStatus: "",
+        video: null,
+      },
+    }));
   }
 
   function addItem(type) {
@@ -795,6 +821,7 @@ const [savingPortfolio, setSavingPortfolio] = useState(false);
   } finally {
     setUploadingFile("");
     setUploadProgress(0);
+    event.target.value = "";
   }
 }
 
@@ -1633,6 +1660,7 @@ const [savingPortfolio, setSavingPortfolio] = useState(false);
                   data={data}
                   update={update}
                   handleFile={handleFile}
+                  removeProfilePhoto={removeProfilePhoto}
                   uploadingFile={uploadingFile}
                 />
               )}
@@ -1651,6 +1679,7 @@ const [savingPortfolio, setSavingPortfolio] = useState(false);
                   handleVideoFile={
                     handleVideoFile
                   }
+                  removeIntroductionVideo={removeIntroductionVideo}
                   uploadingFile={uploadingFile}
                   uploadProgress={uploadProgress}
                 />
@@ -1874,6 +1903,7 @@ function ProfileSection({
   data,
   update,
   handleFile,
+  removeProfilePhoto,
   uploadingFile,
 }) {
   const profile = data.profile;
@@ -1910,10 +1940,9 @@ function ProfileSection({
           </div>
 
           <div className="builder-photo-copy">
-            <strong>Profile photo</strong>
+            <strong>Profile photo (optional)</strong>
             <p>
-              Optional. Add a professional photo that will appear on your
-              portfolio.
+              Add a professional photo that will appear on your portfolio.
             </p>
           </div>
 
@@ -1925,21 +1954,35 @@ function ProfileSection({
             style={{ display: "none" }}
           />
 
-          <button
-            type="button"
-            className="builder-outline"
-            disabled={uploadingFile === "profile-photo"}
-            onClick={() =>
-              document.getElementById("profile-photo-input")?.click()
-            }
-          >
-            <ImagePlus size={16} />
-            {uploadingFile === "profile-photo"
-              ? "Uploading photo..."
-              : profile.imageUrl
-                ? "Change photo"
-                : "Add photo"}
-          </button>
+          <div className="builder-photo-actions">
+            <button
+              type="button"
+              className="builder-outline"
+              disabled={uploadingFile === "profile-photo"}
+              onClick={() =>
+                document.getElementById("profile-photo-input")?.click()
+              }
+            >
+              <ImagePlus size={16} />
+              {uploadingFile === "profile-photo"
+                ? "Uploading photo..."
+                : profile.imageUrl
+                  ? "Replace photo"
+                  : "Add photo"}
+            </button>
+
+            {profile.imageUrl && (
+              <button
+                type="button"
+                className="builder-outline"
+                disabled={uploadingFile === "profile-photo"}
+                onClick={removeProfilePhoto}
+              >
+                <Trash2 size={16} />
+                Delete photo
+              </button>
+            )}
+          </div>
         </div>
 
         <Field
@@ -2112,6 +2155,7 @@ function AboutSection({
   data,
   update,
   handleVideoFile,
+  removeIntroductionVideo,
   uploadingFile,
   uploadProgress,
 }) {
@@ -2154,9 +2198,7 @@ function AboutSection({
       />
 
       <div className="builder-field">
-        <span>
-          Introduction video
-        </span>
+        <span>Introduction video (optional)</span>
 
         <div className="video-upload-box">
 
@@ -2191,28 +2233,34 @@ function AboutSection({
               </div>
             )}
 
-            <small>
-              MP4, MOV or WebM · Up to 100 MB
-            </small>
+            <small>Optional. MP4, MOV or WebM · Up to 100 MB</small>
 
           </div>
 
-          <label className="builder-outline video-upload-button">
+          <div className="video-upload-actions">
+            <label className="builder-outline video-upload-button">
+              <Plus size={16} />
+              {selectedVideo ? "Replace video" : "Choose video"}
+              <input
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mp4,.mov,.m4,.m4v,.webm"
+                onChange={handleVideoFile}
+                disabled={uploadingFile.startsWith("video-")}
+              />
+            </label>
 
-            <Plus size={16} />
-
-            {selectedVideo
-              ? "Change video"
-              : "Choose video"}
-
-            <input
-              type="file"
-              accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mp4,.mov,.m4,.m4v,.webm"
-              onChange={handleVideoFile}
-              disabled={uploadingFile.startsWith("video-")}
-            />
-
-          </label>
+            {selectedVideo && (
+              <button
+                type="button"
+                className="builder-outline"
+                disabled={uploadingFile.startsWith("video-")}
+                onClick={removeIntroductionVideo}
+              >
+                <Trash2 size={16} />
+                Delete video
+              </button>
+            )}
+          </div>
 
         </div>
       </div>

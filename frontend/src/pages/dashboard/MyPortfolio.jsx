@@ -12,8 +12,6 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import { apiRequest } from "../../utils/api";
-import { useApp } from "../../app/providers";
-import useEntitlement from "../../hooks/useEntitlement";
 
 import DynamicPortfolioTemplate from "../../components/portfolio/DynamicPortfolioTemplate.jsx";
 
@@ -22,8 +20,6 @@ import "../../styles/portfolio-viewer.css";
 
 export default function MyPortfolio() {
   const navigate = useNavigate();
-  const { openPaymentModal } = useApp();
-  const { isPaid } = useEntitlement();
 
   const [portfolio, setPortfolio] = useState(null);
 
@@ -196,13 +192,6 @@ export default function MyPortfolio() {
   };
 
   const downloadPortfolio = () => {
-    if (!isPaid) {
-      openPaymentModal(
-        "Choose a plan to download your portfolio as a PDF."
-      );
-      return;
-    }
-
     window.print();
   };
 

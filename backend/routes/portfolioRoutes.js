@@ -7,7 +7,6 @@ const { pipeline } = require("stream/promises");
 const Portfolio = require("../models/Portfolio");
 const User = require("../models/User");
 const authenticateUser = require("../middleware/authMiddleware");
-const { requirePaidUser } = require("../middleware/requirePaidUser");
 const cloudinary = require("../config/cloudinary");
 const {
   getDocumentDownloadDetails,
@@ -24,14 +23,6 @@ const ACCESS_DURATION_MS =
 const MAX_PIN_ATTEMPTS = 5;
 
 const pinAttempts = new Map();
-
-function requirePaymentToPublish(req, res, next) {
-  if (req.body?.status !== "published") {
-    return next();
-  }
-
-  return requirePaidUser(req, res, next);
-}
 
 /* =========================================================
    HELPERS
@@ -245,7 +236,6 @@ router.get(
 router.post(
   "/",
   authenticateUser,
-  requirePaymentToPublish,
   async (req, res) => {
     try {
       const user =
@@ -373,7 +363,6 @@ router.post(
 router.put(
   "/me",
   authenticateUser,
-  requirePaymentToPublish,
   async (req, res) => {
     try {
       const user =

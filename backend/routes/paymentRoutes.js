@@ -10,17 +10,6 @@ const Purchase = require("../models/Purchase");
 
 const router = express.Router();
 
-const PLANS = {
-  solo: {
-    name: "WestForce Solo",
-    amount: 99900,
-  },
-  group5: {
-    name: "WestForce Group of 5",
-    amount: 349500,
-  },
-};
-
 function getStripe() {
   const secretKey = process.env.STRIPE_SECRET_KEY;
   const mode = (
@@ -66,28 +55,6 @@ function getStripe() {
   }
 
   return new Stripe(secretKey);
-}
-
-function getFrontendUrl() {
-  const configuredUrl =
-    process.env.FRONTEND_URL ||
-    process.env.CLIENT_URL?.split(",")[0]?.trim();
-
-  if (!configuredUrl) {
-    throw new Error("FRONTEND_URL or CLIENT_URL must be configured.");
-  }
-
-  return configuredUrl.replace(/\/+$/, "");
-}
-
-function normalizeEmails(emails) {
-  if (!Array.isArray(emails)) {
-    return null;
-  }
-
-  return emails
-    .map((email) => String(email || "").trim().toLowerCase())
-    .filter(Boolean);
 }
 
 async function fulfillPaidPurchase(session, purchase) {
@@ -200,138 +167,11 @@ router.post("/confirm", authenticateUser, async (req, res, next) => {
   }
 });
 
-router.post("/checkout", authenticateUser, async (req, res, next) => {
-  let purchase;
-
-  try {
-    const email = String(req.user.email || "").trim().toLowerCase();
-    const planKey = req.body?.plan;
-    const plan = PLANS[planKey];
-
-    if (!email) {
-      return res.status(400).json({
-        message: "Your signed-in account must have an email address.",
-      });
-    }
-
-    if (!plan) {
-      return res.status(400).json({
-        message: "Choose a valid plan.",
-      });
-    }
-
-    const memberEmails =
-      planKey === "group5"
-        ? normalizeEmails(req.body?.memberEmails)
-        : [];
-
-    if (
-      planKey === "group5" &&
-      (!memberEmails || memberEmails.length !== 4)
-    ) {
-      return res.status(400).json({
-        message: "Enter four additional email addresses for the group plan.",
-      });
-    }
-
-    if (
-      memberEmails.includes(email) ||
-      new Set(memberEmails).size !== memberEmails.length ||
-      memberEmails.some((memberEmail) =>
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(memberEmail)
-      )
-    ) {
-      return res.status(400).json({
-        message:
-          "Group emails must be valid, unique, and different from your account email.",
-      });
-    }
-
-    const purchaserEntitlement = await findUserEntitlement(req.user);
-
-    if (purchaserEntitlement) {
-      return res.status(409).json({
-        code: "ALREADY_PAID",
-        message: "This account already has full access.",
-      });
-    }
-
-    const allEmails = [email, ...memberEmails];
-    const existingSeats = await Entitlement.find({
-      email: { $in: allEmails },
-    }).select("email");
-
-    if (existingSeats.length > 0) {
-      return res.status(409).json({
-        message:
-          "One or more group email addresses already have an active plan. Use different email addresses.",
-      });
-    }
-
-    purchase = await Purchase.create({
-      firebaseUid: req.user.uid,
-      purchaserEmail: email,
-      memberEmails,
-      plan: planKey,
-      totalAmount: plan.amount,
-    });
-
-    const frontendUrl = getFrontendUrl();
-    const stripe = getStripe();
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      customer_email: email,
-      client_reference_id: String(purchase._id),
-      metadata: {
-        purchaseId: String(purchase._id),
-      },
-      line_items: [
-        {
-          price_data: {
-            currency: "cad",
-            product_data: {
-              name: plan.name,
-              description:
-                planKey === "group5"
-                  ? "One-time access for five individual accounts"
-                  : "One-time access for one account",
-            },
-            unit_amount: plan.amount,
-          },
-          quantity: 1,
-        },
-      ],
-      success_url:
-        `${frontendUrl}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${frontendUrl}/payment/cancelled`,
-    });
-
-    await Purchase.updateOne(
-      { _id: purchase._id },
-      { $set: { stripeSessionId: session.id } }
-    );
-
-    return res.status(201).json({
-      checkoutUrl: session.url,
-    });
-  } catch (error) {
-    if (purchase) {
-      await Purchase.updateOne(
-        { _id: purchase._id, status: "pending" },
-        { $set: { status: "failed" } }
-      ).catch((updateError) => {
-        console.error("Failed to mark checkout purchase as failed:", updateError);
-      });
-    }
-
-    if (error.status === 503) {
-      return res.status(503).json({
-        message: error.message,
-      });
-    }
-
-    return next(error);
-  }
+router.post("/checkout", authenticateUser, (req, res) => {
+  return res.status(503).json({
+    code: "CHECKOUT_UNAVAILABLE",
+    message: "Stripe checkout is temporarily unavailable.",
+  });
 });
 
 async function handleStripeWebhook(req, res) {

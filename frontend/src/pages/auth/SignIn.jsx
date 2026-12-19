@@ -12,12 +12,10 @@ import { auth } from "../../firebase/firebase";
 import gsap from "gsap";
 
 import Input from "../../components/common/Input";
-import { useApp } from "../../app/providers";
 
 export default function SignIn() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { openPaymentModal } = useApp();
 
   const pageRef = useRef(null);
   const cardRef = useRef(null);
@@ -489,13 +487,6 @@ export default function SignIn() {
       const destination =
         location.state?.from?.pathname ||
         "/onboarding/create-portfolio";
-
-      if (location.state?.purchasePlan) {
-        openPaymentModal(
-          "Continue with your selected plan.",
-          location.state.purchasePlan
-        );
-      }
 
       navigate(destination, {
         replace: true,

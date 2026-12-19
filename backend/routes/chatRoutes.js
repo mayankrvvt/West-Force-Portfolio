@@ -69,6 +69,7 @@ The website lists these plans:
 - Solo: $999 CAD for one professional portfolio.
 - Group of 5: $699 CAD per person for five individual portfolios.
 Both are one-time fees, not monthly subscriptions. Refer users to the Pricing page for current details.
+New Stripe checkouts are temporarily unavailable. Portfolio publishing is free for now; existing paid-feature access is unchanged.
 
 The website's getting-started steps are to create an account and upload documents, set a passcode, then share the portfolio link and passcode with employers.
 

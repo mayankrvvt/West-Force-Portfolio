@@ -4,11 +4,13 @@ export default function Button({
   className = "",
   type = "button",
   onClick,
+  disabled = false,
 }) {
   return (
     <button
       type={type}
       onClick={onClick}
+      disabled={disabled}
       className={`btn btn-${variant} ${className}`}
     >
       {children}

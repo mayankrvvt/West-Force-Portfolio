@@ -63,18 +63,9 @@ export default function PaidAccessRoute() {
         <div className="empty-product">
           <h2>This service requires a plan</h2>
           <p>
-            Your portfolio draft and preview remain available. Choose a
-            one-time plan to unlock this service.
+            New checkouts are temporarily unavailable. Existing paid-feature
+            access is unchanged.
           </p>
-          <button
-            className="product-button primary"
-            type="button"
-            onClick={() =>
-              openPaymentModal("Choose a plan to unlock this service.")
-            }
-          >
-            View plans
-          </button>
         </div>
       </div>
     );

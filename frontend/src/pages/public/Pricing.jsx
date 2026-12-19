@@ -1,33 +1,7 @@
-import { useNavigate } from "react-router-dom";
-
 import { plans } from "../../constants/pricingData";
 import Button from "../../components/common/Button";
-import useAuth from "../../hooks/useAuth";
-import { useApp } from "../../app/providers";
 
 export default function Pricing() {
-  const navigate = useNavigate();
-  const { user } = useAuth();
-  const { openPaymentModal } = useApp();
-
-  const handleCheckout = (plan) => {
-    // User must be logged in first
-    if (!user) {
-      navigate("/auth/sign-in", {
-        state: {
-          from: {
-            pathname: "/pricing",
-          },
-          purchasePlan: plan.key,
-        },
-      });
-
-      return;
-    }
-
-    openPaymentModal("Continue with your selected plan.", plan.key);
-  };
-
   const handlePointerMove = (event) => {
     const card = event.currentTarget;
 
@@ -96,12 +70,12 @@ export default function Pricing() {
                   <div className="price-button-link">
                     <Button
                       type="button"
-                      onClick={() => handleCheckout(plan)}
+                      disabled
                       className={`price-button ${
                         plan.featured ? "price-button-featured" : ""
                       }`}
                     >
-                      Get started
+                      Checkout unavailable
                     </Button>
                   </div>
                 </div>
@@ -111,7 +85,8 @@ export default function Pricing() {
         </div>
 
         <p className="pricing-note">
-          All prices in CAD. One-time fee — no monthly subscription.
+          All prices are in CAD. Stripe checkout is temporarily unavailable.
+          Portfolio publishing is free for now; existing paid-feature access is unchanged.
         </p>
       </div>
     </section>

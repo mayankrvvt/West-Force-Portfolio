@@ -23,10 +23,7 @@ import "../../styles/portfolio-viewer.css";
 export default function MyPortfolio() {
   const navigate = useNavigate();
   const { openPaymentModal } = useApp();
-  const {
-    isPaid,
-    loading: entitlementLoading,
-  } = useEntitlement();
+  const { isPaid } = useEntitlement();
 
   const [portfolio, setPortfolio] = useState(null);
 
@@ -137,13 +134,6 @@ export default function MyPortfolio() {
   ========================================================= */
 
   const publish = async () => {
-    if (!isPaid) {
-      openPaymentModal(
-        "Choose a plan to publish your portfolio and share its public link."
-      );
-      return;
-    }
-
     try {
       setPublishing(true);
 
@@ -190,13 +180,6 @@ export default function MyPortfolio() {
       }, 3000);
 
     } catch (err) {
-      if (err.status === 402) {
-        openPaymentModal(
-          "Choose a plan to publish your portfolio and share its public link."
-        );
-        return;
-      }
-
       console.error(
         "Publish error:",
         err
@@ -549,7 +532,7 @@ export default function MyPortfolio() {
                   }`
                 }
                 onClick={publish}
-                disabled={publishing || entitlementLoading}
+                  disabled={publishing}
               >
 
                 <span>

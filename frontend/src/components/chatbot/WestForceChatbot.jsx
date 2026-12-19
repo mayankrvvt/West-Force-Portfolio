@@ -115,7 +115,7 @@ const LOCAL_RESPONSES = [
     test: /^(how much does (it|westforce|a portfolio) cost|what are the prices|what is the pricing|pricing|how much is (the )?(solo|group of 5) plan)\??$/i,
     response: `WestForce plans:\n\n${plans
       .map((plan) => `• ${plan.name}: $${plan.price} CAD per person`)
-      .join("\n")}\n\nThese are one-time fees, not monthly subscriptions. The Group of 5 plan is priced per person.`,
+      .join("\n")}\n\nThese are listed as one-time fees, not monthly subscriptions. Checkout is temporarily unavailable. Portfolio publishing is free for now; existing paid-feature access is unchanged.`,
   },
   {
     test: /^(is there a monthly fee|is it a subscription|do you have a subscription)\??$/i,

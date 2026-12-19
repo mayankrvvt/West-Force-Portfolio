@@ -15,7 +15,6 @@ const portfolioRoutes = require("./routes/portfolioRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
-const paymentRoutes = require("./routes/paymentRoutes");
 const certificationRoutes = require("./routes/certificationRoutes");
 const CertificationApplication = require("./models/CertificationApplication");
 
@@ -105,12 +104,6 @@ app.use(
   })
 );
 
-app.post(
-  "/api/payments/webhook",
-  express.raw({ type: "application/json" }),
-  paymentRoutes.handleStripeWebhook
-);
-
 /*
 |--------------------------------------------------------------------------
 | Body parser
@@ -172,11 +165,6 @@ app.get("/api/chat/health", (req, res) => {
 app.use(
   "/api/users",
   userRoutes
-);
-
-app.use(
-  "/api/payments",
-  paymentRoutes
 );
 
 app.use(

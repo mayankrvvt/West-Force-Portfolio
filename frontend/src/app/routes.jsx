@@ -6,7 +6,6 @@ import {
 import { lazy } from "react";
 
 const Home = lazy(() => import("../pages/public/Home"));
-const Pricing = lazy(() => import("../pages/public/Pricing"));
 const HowItWorks = lazy(() => import("../pages/public/HowItWorks"));
 const VideoResumeGuide = lazy(
   () => import("../pages/public/VideoResumeGuide")
@@ -15,8 +14,6 @@ const SignIn = lazy(() => import("../pages/auth/SignIn"));
 const SignUp = lazy(() => import("../pages/auth/SignUp"));
 const ForgotPassword = lazy(() => import("../pages/auth/ForgotPassword"));
 const ResetPassword = lazy(() => import("../pages/auth/ResetPassword"));
-const PaymentSuccess = lazy(() => import("../pages/payment/PaymentSuccess"));
-const PaymentCancelled = lazy(() => import("../pages/payment/PaymentCancelled"));
 const Welcome = lazy(() => import("../pages/onboarding/Welcome"));
 const CreatePortfolio = lazy(() => import("../pages/onboarding/CreatePortfolio"));
 const PersonalDetails = lazy(() => import("../pages/onboarding/PersonalDetails"));
@@ -47,7 +44,6 @@ const PortfolioNotFound = lazy(() => import("../pages/portfolio/PortfolioNotFoun
 // ---------------------------------------------------------
 
 import ProtectedRoute from "../components/common/ProtectedRoute";
-import PaidAccessRoute from "../components/common/PaidAccessRoute";
 import DashboardLayout from "../components/layout/DashboardLayout";
 
 // ---------------------------------------------------------
@@ -69,7 +65,7 @@ function AppRoutes() {
 
       <Route
         path="/pricing"
-        element={<Pricing />}
+        element={<Navigate to="/" replace />}
       />
 
       <Route
@@ -110,15 +106,7 @@ function AppRoutes() {
           PAYMENT
       ====================================================== */}
 
-      <Route
-        path="/payment/success"
-        element={<PaymentSuccess />}
-      />
-
-      <Route
-        path="/payment/cancelled"
-        element={<PaymentCancelled />}
-      />
+      <Route path="/payment/*" element={<Navigate to="/" replace />} />
 
       {/* =====================================================
           PROTECTED
@@ -196,52 +184,50 @@ function AppRoutes() {
             element={<Navigate to="/dashboard/resumes" replace />}
           />
 
-          <Route element={<PaidAccessRoute />}>
-            <Route
-              path="/dashboard/documents"
-              element={<DashboardDocuments />}
-            />
+          <Route
+            path="/dashboard/documents"
+            element={<DashboardDocuments />}
+          />
 
-            <Route
-              path="/dashboard/resume-builder"
-              element={<AIResumeBuilder />}
-            />
+          <Route
+            path="/dashboard/resume-builder"
+            element={<AIResumeBuilder />}
+          />
 
-            <Route
-              path="/dashboard/resume-editor"
-              element={<ResumeEditor />}
-            />
+          <Route
+            path="/dashboard/resume-editor"
+            element={<ResumeEditor />}
+          />
 
-            <Route
-              path="/dashboard/ats-checker"
-              element={<ATSChecker />}
-            />
+          <Route
+            path="/dashboard/ats-checker"
+            element={<ATSChecker />}
+          />
 
-            <Route
-              path="/dashboard/resumes"
-              element={<Resumes />}
-            />
+          <Route
+            path="/dashboard/resumes"
+            element={<Resumes />}
+          />
 
-            <Route
-              path="/dashboard/certificates"
-              element={<DashboardCertificates />}
-            />
+          <Route
+            path="/dashboard/certificates"
+            element={<DashboardCertificates />}
+          />
 
-            <Route
-              path="/dashboard/applications"
-              element={<Applications />}
-            />
+          <Route
+            path="/dashboard/applications"
+            element={<Applications />}
+          />
 
-            <Route
-              path="/dashboard/video-qa"
-              element={<VideoQA />}
-            />
+          <Route
+            path="/dashboard/video-qa"
+            element={<VideoQA />}
+          />
 
-            <Route
-              path="/dashboard/jobs"
-              element={<Jobs />}
-            />
-          </Route>
+          <Route
+            path="/dashboard/jobs"
+            element={<Jobs />}
+          />
 
           <Route
             path="/dashboard/profile"

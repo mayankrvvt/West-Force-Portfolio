@@ -1,6 +1,5 @@
 import {
   createContext,
-  useCallback,
   useContext,
   useMemo,
   useState,
@@ -10,37 +9,13 @@ const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [paymentModal, setPaymentModal] = useState({
-    open: false,
-    reason: "",
-    planKey: null,
-  });
-
-  const openPaymentModal = useCallback((reason, planKey = null) => {
-    setPaymentModal({
-      open: true,
-      reason,
-      planKey,
-    });
-  }, []);
-
-  const closePaymentModal = useCallback(() => {
-    setPaymentModal({
-      open: false,
-      reason: "",
-      planKey: null,
-    });
-  }, []);
 
   const value = useMemo(
     () => ({
       user,
       setUser,
-      paymentModal,
-      openPaymentModal,
-      closePaymentModal,
     }),
-    [user, paymentModal, openPaymentModal, closePaymentModal]
+    [user]
   );
 
   return (

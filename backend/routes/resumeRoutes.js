@@ -3,7 +3,6 @@ const multer = require("multer");
 
 const Resume = require("../models/Resume");
 const authenticateUser = require("../middleware/authMiddleware");
-const { requirePaidUser } = require("../middleware/requirePaidUser");
 
 const {
   buildResumeWithGemini,
@@ -302,7 +301,7 @@ router.post(
    GET ALL RESUMES
    ====================================================== */
 
-router.get("/", authenticateUser, requirePaidUser, async (req, res) => {
+router.get("/", authenticateUser, async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -336,7 +335,7 @@ router.get("/", authenticateUser, requirePaidUser, async (req, res) => {
    GET SINGLE RESUME
    ====================================================== */
 
-router.get("/:id", authenticateUser, requirePaidUser, async (req, res) => {
+router.get("/:id", authenticateUser, async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -376,7 +375,7 @@ router.get("/:id", authenticateUser, requirePaidUser, async (req, res) => {
    BUILD AI RESUME
    ====================================================== */
 
-router.post("/build", authenticateUser, requirePaidUser, async (req, res) => {
+router.post("/build", authenticateUser, async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -452,7 +451,6 @@ router.post("/build", authenticateUser, requirePaidUser, async (req, res) => {
 router.post(
   "/enhance",
   authenticateUser,
-  requirePaidUser,
   upload.single("file"),
   async (req, res) => {
     try {
@@ -569,7 +567,7 @@ router.post(
    SAVE RESUME
    ====================================================== */
 
-router.post("/", authenticateUser, requirePaidUser, async (req, res) => {
+router.post("/", authenticateUser, async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -646,7 +644,7 @@ router.post("/", authenticateUser, requirePaidUser, async (req, res) => {
    DELETE RESUME
    ====================================================== */
 
-router.delete("/:id", authenticateUser, requirePaidUser, async (req, res) => {
+router.delete("/:id", authenticateUser, async (req, res) => {
   try {
     const userId = getUserId(req);
 

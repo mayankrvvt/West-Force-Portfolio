@@ -49,14 +49,8 @@ cp ../backend/.env.example ../backend/.env
 ```
 
 Fill in `backend/.env` with your MongoDB URI and any AI or Cloudinary keys you
-use. Configure `STRIPE_SECRET_KEY` on the backend and add Stripe's webhook
-signing secret as `STRIPE_WEBHOOK_SECRET`. In Stripe, send
-`checkout.session.completed` and `checkout.session.async_payment_succeeded`
-events to `https://<your-backend-host>/api/payments/webhook`. Keep Stripe keys
-and webhook secrets in the same mode (test or live). Group 5 checkout charges
-CAD $3,495 total and grants access to the purchaser plus the four additional
-email addresses entered during checkout. Group members must verify their
-email address before claiming a seat.
+use. Portfolio and career features do not require a paid plan or payment
+provider configuration.
 
 Place your Firebase Admin service account JSON at
 `backend/serviceAccountKey.json`; this local credential file is ignored by Git

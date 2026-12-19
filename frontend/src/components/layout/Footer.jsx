@@ -48,10 +48,6 @@ export default function Footer() {
             Video resume guide
           </Link>
 
-          <Link to="/pricing">
-            Pricing
-          </Link>
-
         </div>
 
       </div>

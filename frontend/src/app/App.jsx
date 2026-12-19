@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router-dom";
 import Routes from "./routes";
 
 import { AppProvider } from "./providers";
-import PaymentModal from "../components/common/PaymentModal";
 
 const WestForceChatbot = lazy(
   () => import("../components/chatbot/WestForceChatbot")
@@ -29,8 +28,6 @@ export default function App() {
         <Suspense fallback={null}>
           <WestForceChatbot />
         </Suspense>
-
-        <PaymentModal />
 
       </AppProvider>
     </BrowserRouter>

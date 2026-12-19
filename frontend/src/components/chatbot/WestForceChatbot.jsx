@@ -8,12 +8,9 @@ import {
   X,
 } from "lucide-react";
 
-import { useApp } from "../../app/providers";
 import { auth } from "../../firebase/firebase";
 import { portfolioFeatures, howItWorks } from "../../constants/siteData";
-import { plans } from "../../constants/pricingData";
 import { services } from "../../constants/servicesData";
-import { apiRequest } from "../../utils/api";
 import "../../styles/chatbot.css";
 
 /*
@@ -49,14 +46,14 @@ const LOCAL_RESPONSES = [
     test: /^(hi|hello|hey|hiya|howdy|good morning|good afternoon|good evening)\b/i,
 
     response:
-      "Hello! I’m WestForce AI. I can help with WestForce services, portfolios, plans, and how to get started. What would you like to know?",
+      "Hello! I’m WestForce AI. I can help with WestForce services, portfolios, and how to get started. What would you like to know?",
   },
 
   {
     test: /^(who are you|what are you|what is westforce ai|tell me about yourself)\??$/i,
 
     response:
-      "I’m WestForce AI, the website assistant for WestForce. I can answer questions about our services, professional portfolios, pricing, and how the platform works.",
+      "I’m WestForce AI, the website assistant for WestForce. I can answer questions about our services, professional portfolios, and how the platform works.",
   },
 
   {
@@ -64,7 +61,7 @@ const LOCAL_RESPONSES = [
       /^(what can you do|how can you help|what do you help with|help me|what can i ask you)\??$/i,
 
     response:
-      "I can answer questions about WestForce services, portfolio features, pricing, and how to create and share your portfolio. You can also ask about any service listed on this website.",
+      "I can answer questions about WestForce services, portfolio features, and how to create and share your portfolio. You can also ask about any service listed on this website.",
   },
 
   {
@@ -100,9 +97,9 @@ const LOCAL_RESPONSES = [
       .join("\n\n")}`,
   },
   {
-    test: /^(what is included|what do i get|what is included in (a |the )?(solo|group|portfolio|plan)|what features are included|what does (the )?(solo|group|group of 5|solo plan|group plan) include)\??$/i,
-    response: `Plan features:\n\n${plans
-      .map((plan) => `• ${plan.name}: ${plan.features.join("; ")}`)
+    test: /^(what is included|what do i get|what features are included|what does the platform include|what can i use)\??$/i,
+    response: `WestForce does not require a paid plan. You can use the platform's portfolio and career tools without choosing a plan.\n\nYour portfolio can include:\n\n${portfolioFeatures
+      .map(({ title, description }) => `• ${title}: ${description}`)
       .join("\n\n")}`,
   },
   {
@@ -113,13 +110,11 @@ const LOCAL_RESPONSES = [
   },
   {
     test: /^(how much does (it|westforce|a portfolio) cost|what are the prices|what is the pricing|pricing|how much is (the )?(solo|group of 5) plan)\??$/i,
-    response: `WestForce plans:\n\n${plans
-      .map((plan) => `• ${plan.name}: $${plan.price} CAD per person`)
-      .join("\n")}\n\nThese are listed as one-time fees, not monthly subscriptions. Checkout is temporarily unavailable. Portfolio publishing is free for now; existing paid-feature access is unchanged.`,
+    response: "WestForce no longer offers paid plans. You can create and publish a portfolio without choosing a plan.",
   },
   {
     test: /^(is there a monthly fee|is it a subscription|do you have a subscription)\??$/i,
-    response: "No. WestForce plans have a one-time fee, with no monthly subscription. Prices are listed in CAD on the Pricing page.",
+    response: "There is no paid plan or subscription required to use WestForce.",
   },
   {
     test: /^(what is (the )?passcode|why does (my )?portfolio need a passcode|who can see my portfolio)\??$/i,
@@ -147,8 +142,7 @@ const LOCAL_RESPONSES = [
 const SUGGESTIONS = [
   "What services does WestForce offer?",
   "How does the portfolio work?",
-  "What is included in a plan?",
-  "What are the prices?",
+  "What can I include in my portfolio?",
 ];
 
 /*
@@ -178,7 +172,6 @@ function getLocalResponse(message) {
 */
 
 export default function WestForceChatbot() {
-  const { openPaymentModal } = useApp();
   const [open, setOpen] = useState(true);
 
   const [input, setInput] = useState("");
@@ -280,25 +273,6 @@ export default function WestForceChatbot() {
       return;
     }
 
-    if (auth.currentUser) {
-      try {
-        const entitlement = await apiRequest("/api/payments/me");
-
-        if (!entitlement.isPaid) {
-          openPaymentModal(
-            "Choose a plan to use the WestForce AI assistant."
-          );
-          return;
-        }
-      } catch (entitlementError) {
-        setError(
-          entitlementError.message ||
-            "Unable to verify your access. Please try again."
-        );
-        return;
-      }
-    }
-
     setInput("");
     setError("");
     setMessages((current) => [
@@ -374,13 +348,6 @@ export default function WestForceChatbot() {
       */
 
       if (!response.ok) {
-        if (response.status === 402) {
-          openPaymentModal(
-            "Choose a plan to use the WestForce AI assistant."
-          );
-          return;
-        }
-
         throw new Error(
           result.message ||
             `WestForce AI request failed (${response.status}).`
@@ -543,7 +510,7 @@ export default function WestForceChatbot() {
               <Sparkles size={16} />
 
               <span>
-                Ask about WestForce services, portfolios, plans, or how the website works.
+                Ask about WestForce services, portfolios, or how the website works.
               </span>
             </div>
 

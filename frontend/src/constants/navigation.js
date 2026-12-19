@@ -19,10 +19,6 @@ export const publicNavigation = [
     href: "/video-resume-guide",
   },
 
-  {
-    label: "Pricing",
-    href: "/pricing",
-  },
 ];
 
 export const dashboardNavigation = [

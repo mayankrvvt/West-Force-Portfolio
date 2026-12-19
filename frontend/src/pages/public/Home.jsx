@@ -8,7 +8,6 @@ import EmployerShowcase from "../../components/landing/EmployerShowcase";
 import Services from "../../components/landing/Services";
 import PortfolioFeatures from "../../components/landing/PortfolioFeatures";
 import HowItWorks from "../../components/landing/HowItWorks";
-import Pricing from "../../components/landing/Pricing";
 import CTA from "../../components/landing/CTA";
 
 import ScrollTutorial from "../../components/landing/ScrollTutorial";
@@ -49,11 +48,6 @@ export default function Home() {
         {/* How It Works */}
         <section data-reveal="up">
           <HowItWorks />
-        </section>
-
-        {/* Pricing */}
-        <section data-reveal="up">
-          <Pricing />
         </section>
 
         {/* Call To Action */}

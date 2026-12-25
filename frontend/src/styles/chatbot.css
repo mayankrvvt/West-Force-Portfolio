@@ -757,13 +757,9 @@
         calc(100vw - 28px)
       );
 
-    height:
-      min(
-        650px,
-        calc(100vh - 95px)
-      );
+    height: min(520px, 62dvh);
 
-    min-height: 430px;
+    min-height: min(360px, calc(100dvh - 160px));
 
     border-radius: 18px;
   }
@@ -818,11 +814,6 @@
 
     width:
       calc(100vw - 20px);
-
-    height:
-      calc(100vh - 82px);
-
-    min-height: 400px;
   }
 
   .westforce-chatbot-brand strong {

@@ -172,7 +172,9 @@ function getLocalResponse(message) {
 */
 
 export default function WestForceChatbot() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(
+    () => !window.matchMedia("(max-width: 640px)").matches
+  );
 
   const [input, setInput] = useState("");
 
@@ -208,6 +210,10 @@ export default function WestForceChatbot() {
 
   useEffect(() => {
     if (!open) {
+      return;
+    }
+
+    if (window.matchMedia("(max-width: 640px)").matches) {
       return;
     }
 
